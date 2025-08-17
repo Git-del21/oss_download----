@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源 - 创新部门 - 纪念网站</title>
+    <link rel="stylesheet" href="css/linear-style.css">
+    <style>
+        body, html {
+            font-family: '楷体', '楷体_GB2312', 'KaiTi', 'STKaiti', 'Noto Serif SC', serif !important;
+        }
+        button, .cta-button, a.button {
+            font-family: inherit;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 20px;
+            margin: 4px 0;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover, .cta-button:hover, a.button:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snake-bg-canvas"></canvas>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1><a href="index.html">创新部门</a></h1>
+                <p>庆祝我们的历程与成就</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="timeline.html">时间线</a></li>
+                    <li><a href="gallery.html">图片库</a></li>
+                    <li><a href="our-people.html">团队成员</a></li>
+                    <li><a href="resources.html" class="active">资源</a></li> <!-- 新增项，并设为 active -->
+                    <li><a href="about.html">关于我们</a></li><li><a href="message-board.html">留言板</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="切换主题">浅色模式</button>
+        </header>
+
+        <main>
+            <section class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">资源中心</h1>
+                    <p class="page-subtitle">这里汇集了一些有用的搜索引擎和其他在线资源，以支持您的研究和探索。</p>
+                </div>
+                
+                <div class="resource-list">
+                    <div class="card resource-item">
+                        <h3><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">谷歌搜索引擎</a></h3>
+                        <p>全球最大的搜索引擎，提供广泛的网页、图片、视频等搜索服务。</p>
+                    </div>
+                    <div class="card resource-item">
+                        <h3><a href="https://www.baidu.com" target="_blank" rel="noopener noreferrer">百度搜索</a></h3>
+                        <p>中国最大的中文搜索引擎，提供全面的中文信息检索服务。</p>
+                    </div>
+                    <div class="card resource-item">
+                        <h3><a href="https://www.bing.com" target="_blank" rel="noopener noreferrer">必应搜索</a></h3>
+                        <p>微软公司推出的搜索引擎，以其独特的首页背景图片和集成的AI功能为特色。</p>
+                    </div>
+                     <div class="card resource-item">
+                        <h3><a href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">DuckDuckGo（鸭鸭搜索）</a></h3>
+                        <p>一款注重用户隐私的搜索引擎，承诺不追踪用户搜索历史。</p>
+                    </div>
+                    <div class="card resource-item">
+                        <h3><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">谷歌学术</a></h3>
+                        <p>专门用于搜索学术文献、期刊、论文和书籍的搜索引擎。</p>
+                    </div>
+                    <div class="card resource-item">
+                        <h3><a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">维基百科</a></h3>
+                        <p>一个全球性的多语言网络百科全书，由志愿者协作编辑。</p>
+                    </div>
+                    <div class="card resource-item">
+                        <h3><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub（代码托管）</a></h3>
+                        <p>全球最大的代码托管平台和开源社区，汇集了众多开发者和项目。</p>
+                    </div>
+                    <div class="card resource-item">
+                        <h3><a href="https://stackoverflow.com/" target="_blank" rel="noopener noreferrer">Stack Overflow（技术问答）</a></h3>
+                        <p>一个面向程序员的问答社区，提供各种编程问题的解决方案。</p>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="widget">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a></li>
+                        <li><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">谷歌学术</a></li>
+                        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">维基百科</a></li>
+                        <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    </ul>
+                </section>
+                <section class="widget">
+                    <h4>关于本站</h4>
+                    <p>本网站记录了创新部门的历史、成就和人员。探索我们的故事。</p>
+                </section>
+                <section class="widget">
+                    <h4>主题与关键词</h4>
+                    <div class="themes-keywords">
+                        <a href="#">创新</a> <a href="#">研究</a> <a href="#">团队合作</a>
+                        <a href="#">搜索引擎</a> <a href="#">学术资源</a> <a href="#">开源</a>
+                        <a href="#">技术</a> <a href="#">知识共享</a>
+                    </div>
+                </section>
+            </aside>
+        </main>
+
+        <footer>
+            <p>© <span id="current-year"></span> 创新部门. 保留所有权利。</p>
+            <p>由我们团队和校友的奉献精神驱动。</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/snake-background.js"></script>
+</body>
+</html>

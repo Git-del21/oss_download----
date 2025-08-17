@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片库 - 创新部门</title>
+    <link rel="stylesheet" href="css/linear-style.css">
+    <style>
+        body, html {
+            font-family: '楷体', '楷体_GB2312', 'KaiTi', 'STKaiti', 'Noto Serif SC', serif !important;
+        }
+        button, .cta-button, a.button {
+            font-family: inherit;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 20px;
+            margin: 4px 0;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover, .cta-button:hover, a.button:hover {
+            background: #1565c0;
+        }
+    </style>
+    <!-- Consider adding a lightbox CSS if you implement a lightbox -->
+    <!-- <link rel="stylesheet" href="path/to/lightbox.css"> -->
+</head>
+<body>
+    <canvas id="snake-bg-canvas"></canvas>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1><a href="index.html">创新部门</a></h1>
+                <p>庆祝我们的历程与成就</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="timeline.html">时间线</a></li>
+                    <li><a href="gallery.html">图片库</a></li>
+                    <li><a href="our-people.html">团队成员</a></li>
+                    <li><a href="resources.html">资源</a></li>
+                    <li><a href="about.html">关于我们</a></li><li><a href="message-board.html">留言板</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="切换主题">浅色模式</button>
+        </header>
+
+        <main>
+            <section class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">部门图片库</h1>
+                    <p class="page-subtitle">通过我们的活动、项目和团队时刻的视觉之旅。</p>
+                </div>
+
+                <div class="gallery-filters">
+                    <button class="active" data-filter="all">全部</button>
+                    <button data-filter="events">团队活动</button>
+                    <button data-filter="projects">项目展示</button>
+                    <button data-filter="historical">历史照片</button>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-category="events">
+                        <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="年度团队团建2023">
+                            <img src="images/hero/115710364_p0.png" alt="年度团队团建2023">
+                        </a>
+                        <div class="gallery-item-caption">年度团队团建2023</div>
+                    </div>
+                    <div class="gallery-item" data-category="projects">
+                         <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="凤凰项目展示">
+                            <img src="images/hero/115710364_p0.png" alt="凤凰项目展示">
+                        </a>
+                        <div class="gallery-item-caption">凤凰项目展示</div>
+                    </div>
+                    <div class="gallery-item" data-category="historical">
+                        <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="1998创始团队">
+                            <img src="images/hero/115710364_p0.png" alt="1998创始团队">
+                        </a>
+                        <div class="gallery-item-caption">1998创始团队</div>
+                    </div>
+                    <div class="gallery-item" data-category="events">
+                        <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="创新日工作坊">
+                            <img src="images/hero/115710364_p0.png" alt="创新日工作坊">
+                        </a>
+                        <div class="gallery-item-caption">创新日工作坊</div>
+                    </div>
+                     <div class="gallery-item" data-category="projects">
+                        <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="实验室设备升级">
+                            <img src="images/hero/115710364_p0.png" alt="实验室设备升级">
+                        </a>
+                        <div class="gallery-item-caption">实验室设备升级</div>
+                    </div>
+                    <div class="gallery-item" data-category="historical">
+                        <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="原办公楼（2000）">
+                            <img src="images/hero/115710364_p0.png" alt="原办公楼（2000）">
+                        </a>
+                        <div class="gallery-item-caption">原办公楼（2000）</div>
+                    </div>
+                    <div class="gallery-item" data-category="events">
+                         <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="2022年节日聚会">
+                            <img src="images/hero/115710364_p0.png" alt="2022年节日聚会">
+                        </a>
+                        <div class="gallery-item-caption">2022年节日聚会</div>
+                    </div>
+                    <div class="gallery-item" data-category="projects">
+                        <a href="img/placeholder_wide.jpg" data-lightbox="gallery" data-title="Alpha项目蓝图">
+                            <img src="images/hero/115710364_p0.png" alt="Alpha项目蓝图">
+                        </a>
+                        <div class="gallery-item-caption">Alpha项目蓝图</div>
+                    </div>
+                </div>
+            </section>
+
+             <aside class="sidebar">
+                <section class="widget">
+                    <h4>贡献照片/视频</h4>
+                    <p>有部门活动的照片或视频？欢迎联系我们分享！</p>
+                </section>
+                 <section class="widget">
+                    <h4>最新添加</h4>
+                    <ul>
+                        <li><a href="#">2023团队团建相册</a></li>
+                        <li><a href="#">凤凰项目启动视频</a></li>
+                    </ul>
+                </section>
+            </aside>
+        </main>
+
+        <footer>
+            <p>© <span id="current-year"></span> 创新部门. 保留所有权利。</p>
+            <p>由我们团队和校友的奉献精神驱动。</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/snake-background.js"></script>
+    <!-- Consider adding a lightbox JS and gallery filtering JS -->
+    <!-- <script src="path/to/lightbox.js"></script> -->
+    <script>
+        // Basic gallery filter (extend as needed)
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.gallery-filters button');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

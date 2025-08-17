@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创新部门 - 纪念网站</title>
+    <link rel="stylesheet" href="css/linear-style.css">
+    <style>
+        body, html {
+            font-family: '楷体', '楷体_GB2312', 'KaiTi', 'STKaiti', 'Noto Serif SC', serif !important;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snake-bg-canvas"></canvas>
+    <div class="container note">
+        <header>
+            <div class="logo">
+                <h1><a href="index.html">创新部门</a></h1>
+                <p>庆祝我们的历程与成就</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="timeline.html">时间线</a></li>
+                    <li><a href="gallery.html">图片库</a></li>
+                    <li><a href="our-people.html">团队成员</a></li>
+                    <li><a href="resources.html">资源</a></li>
+                    <li><a href="about.html">关于我们</a></li><li><a href="message-board.html">留言板</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="切换主题">浅色模式</button>
+        </header>
+
+        <section class="hero-section">
+            <div class="video-crossfade" style="margin-top: 80px;">
+                <video id="videoA" src="move.mp4" class="hero-video" autoplay loop muted playsinline></video>
+                <video id="videoB" src="move.mp4" class="hero-video" muted playsinline style="opacity:0"></video>
+            </div>
+            <h1>庆祝25年创新历程</h1>
+            <p>探索塑造我们部门传奇的里程碑、项目和杰出人才。</p>
+            <div class="cta-group">
+                <a href="about.html" class="cta-button">了解更多</a>
+                <a href="gallery.html" class="cta-button secondary">浏览图库</a>
+            </div>
+        </section>
+
+        <main>
+            <section class="content-area">
+                <div class="card">
+                    <h2>我们的里程碑</h2>
+                    <p>回顾我们25年的光辉历程，我们取得了无数里程碑式的成就。从早期奠定基础的‘凤凰项目’，到引领行业变革的‘北极星计划’，再到近期探索人工智能前沿的‘天狼星’系列研究，每一个里程碑都印证了我们对创新和卓越的不懈追求。这些成就不仅是技术的突破，更是我们团队智慧与汗水的结晶。</p>
+                    <a href="timeline.html" class="details-link">查看时间线 →</a>
+                </div>
+
+                <div class="card">
+                    <h2>团队成员</h2>
+                    <p>我们的团队是创新部门最宝贵的财富。这里汇聚了来自五湖四海的顶尖人才，既有经验丰富的行业元老，也有充满活力的青年才俊。他们背景各异，专业互补，从软件工程师到设计思想家，从数据科学家到战略规划师，共同构成了一个充满创造力和协作精神的大家庭。正是这群杰出的人才，将一个个大胆的设想变为现实。</p>
+                    <a href="our-people.html" class="details-link">认识团队 →</a>
+                </div>
+
+                <div class="card">
+                    <h2>最新项目</h2>
+                    <p>了解我们当前正在进行的前沿研究和创新项目。探索我们如何应对当今的挑战。</p>
+                    <a href="gallery.html#projects" class="details-link">查看项目 →</a>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="widget">
+                    <h4>关于本站</h4>
+                    <p>本网站记录了创新部门的历史、成就和人员。探索我们的故事。</p>
+                </section>
+                <section class="widget">
+                    <h4>重要时期</h4>
+                    <ul>
+                        <li><a href="timeline.html#era-founding">创始时期（1998-2005）</a></li>
+                        <li><a href="timeline.html#era-expansion">扩张与成长（2006-2015）</a></li>
+                        <li><a href="timeline.html#era-modern">现代成就（2016-至今）</a></li>
+                    </ul>
+                </section>
+                <section class="widget">
+                    <h4>主题与关键词</h4>
+                    <div class="themes-keywords">
+                        <a href="#">创新</a>
+                        <a href="#">研究</a>
+                        <a href="#">团队合作</a>
+                        <a href="#">凤凰项目</a>
+                        <a href="#">可持续性</a>
+                        <a href="#">传承</a>
+                        <a href="#">技术</a>
+                        <a href="#">发展</a>
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year"></span> 创新部门. 保留所有权利。</p>
+        <p>由我们团队和校友的奉献精神驱动。</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/snake-background.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const videoA = document.getElementById('videoA');
+      const videoB = document.getElementById('videoB');
+      let isAActive = true;
+      let crossfading = false;
+      const crossfadeTime = 0.8; // 秒
+      function setupCrossfade(from, to) {
+        if (crossfading) return;
+        crossfading = true;
+        to.currentTime = 0;
+        to.play();
+        to.style.opacity = 0;
+        to.style.zIndex = 2;
+        from.style.zIndex = 1;
+        let start = null;
+        function animateFade(ts) {
+          if (!start) start = ts;
+          let progress = (ts - start) / (crossfadeTime * 1000);
+          if (progress > 1) progress = 1;
+          to.style.opacity = progress;
+          from.style.opacity = 1 - progress;
+          if (progress < 1) {
+            requestAnimationFrame(animateFade);
+          } else {
+            from.pause();
+            from.style.opacity = 0;
+            to.style.opacity = 1;
+            crossfading = false;
+            isAActive = !isAActive;
+          }
+        }
+        requestAnimationFrame(animateFade);
+      }
+      function monitor() {
+        const active = isAActive ? videoA : videoB;
+        const next = isAActive ? videoB : videoA;
+        if (!crossfading && active.duration - active.currentTime < crossfadeTime + 0.1) {
+          setupCrossfade(active, next);
+        }
+        requestAnimationFrame(monitor);
+      }
+      videoA.addEventListener('loadedmetadata', () => {
+        videoA.play();
+        monitor();
+      });
+    });
+    </script>
+</body>
+</html>
